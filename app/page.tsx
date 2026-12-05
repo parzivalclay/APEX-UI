@@ -1,5 +1,7 @@
 import ApexWorld from "@/components/ApexWorld";
 import ApexOverviewPanel from "@/components/ApexOverviewPanel";
+import ChatPanel from "@/components/ChatPanel";
+import { tr } from "@/lib/i18n";
 
 export default function Home() {
   return (
@@ -16,6 +18,9 @@ export default function Home() {
         <ApexWorld />
       </section>
 
+      {/* Chat with an LLM (server-side key, see .env.example) */}
+      <ChatPanel />
+
       {/* Repo link — remove or replace for your own use */}
       <a
         href="https://github.com/RubenM1990/APEX-UI"
@@ -29,7 +34,7 @@ export default function Home() {
           background: "rgba(4,8,15,0.5)", backdropFilter: "blur(6px)",
         }}
       >
-        View on GitHub ↗
+        {tr.viewOnGithub}
       </a>
     </main>
   );
