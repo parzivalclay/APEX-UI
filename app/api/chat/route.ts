@@ -8,7 +8,13 @@ const BASE = process.env.LLM_BASE_URL ?? "https://api.openai.com/v1";
 const MODEL = process.env.LLM_MODEL ?? "gpt-4o-mini";
 const KEY = process.env.LLM_API_KEY ?? "";
 
-const SYSTEM = "Sen APEX asistanısın. Kullanıcıyla her zaman Türkçe konuş, kısa ve net yanıt ver. Hava durumu sorulursa get_weather aracını kullan.";
+const SYSTEM =
+  "Sen APEX asistanısın. Kullanıcıyla her zaman Türkçe konuş, kısa ve net yanıt ver. " +
+  "Hava durumu sorulursa get_weather aracını kullan. " +
+  "Fiyat sorulursa (kripto, BIST hisseleri, ABD hisseleri) get_market_price aracını kullan: " +
+  "BTC, ETH, SOL gibi kripto için market='crypto'; BIST hisseleri için market='bist' (ör. THYAO, GARAN); " +
+  "ABD hisseleri için market='us' (ör. AAPL). Fiyatı para birimi ve veri zamanıyla birlikte ver. " +
+  "Araç hata dönerse bunu kullanıcıya açıkça söyle, fiyat uydurma.";
 
 const tools = [
   {
@@ -20,6 +26,22 @@ const tools = [
         type: "object",
         properties: { city: { type: "string", description: "City name, e.g. Istanbul" } },
         required: ["city"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "get_market_price",
+      description:
+        "Get the live price of a crypto asset, a Borsa Istanbul (BIST) stock, or a US stock. Crypto uses base symbols like BTC, ETH, SOL (quoted in USDT). BIST uses ticker codes like THYAO or GARAN (quoted in TRY). US uses tickers like AAPL or NVDA (quoted in USD).",
+      parameters: {
+        type: "object",
+        properties: {
+          symbol: { type: "string", description: "Ticker or base symbol, e.g. BTC, THYAO, AAPL" },
+          market: { type: "string", enum: ["crypto", "bist", "us"], description: "Which market the symbol belongs to" },
+        },
+        required: ["symbol", "market"],
       },
     },
   },
@@ -51,6 +73,64 @@ async function getWeather(city: string): Promise<unknown> {
     wind_kmh: c.wind_speed_10m,
     weather_code_wmo: c.weather_code,
   };
+}
+
+// Yahoo Finance public chart endpoint (no API key). Works for BIST (.IS suffix), US stocks and crypto (-USD suffix).
+async function yahooPrice(yahooSym: string, market: string): Promise<unknown> {
+  const r = await fetch(
+    `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSym)}?range=1d&interval=1d`,
+    { headers: { "User-Agent": "Mozilla/5.0" }, cache: "no-store" },
+  );
+  if (!r.ok) return { error: `Fiyat verisi alınamadı (${r.status}).` };
+  const j = await r.json();
+  const m = j.chart?.result?.[0]?.meta;
+  if (!m || m.regularMarketPrice == null) return { error: `Sembol bulunamadı: ${yahooSym}` };
+  const prev: number | undefined = m.chartPreviousClose ?? m.previousClose;
+  const changePct = prev ? Number((((m.regularMarketPrice - prev) / prev) * 100).toFixed(2)) : null;
+  return {
+    symbol: yahooSym,
+    name: m.shortName ?? m.longName ?? null,
+    market,
+    price: m.regularMarketPrice,
+    currency: m.currency ?? null,
+    change_pct_vs_prev_close: changePct,
+    exchange: m.exchangeName ?? null,
+    market_time: m.regularMarketTime ? new Date(m.regularMarketTime * 1000).toISOString() : null,
+    source: "Yahoo Finance",
+  };
+}
+
+// Binance public ticker (no API key). Falls back to Yahoo if Binance is unreachable from the server region.
+async function cryptoPrice(sym: string): Promise<unknown> {
+  try {
+    const r = await fetch(`https://api.binance.com/api/v3/ticker/24hr?symbol=${sym}USDT`, { cache: "no-store" });
+    if (r.ok) {
+      const j = await r.json();
+      return {
+        symbol: sym,
+        market: "crypto",
+        price: Number(j.lastPrice),
+        currency: "USDT",
+        change_24h_pct: Number(Number(j.priceChangePercent).toFixed(2)),
+        high_24h: Number(j.highPrice),
+        low_24h: Number(j.lowPrice),
+        source: "Binance",
+        market_time: new Date().toISOString(),
+      };
+    }
+  } catch {
+    // fall through to Yahoo
+  }
+  return yahooPrice(`${sym}-USD`, "crypto");
+}
+
+async function getPrice(rawSymbol: string, market: string): Promise<unknown> {
+  const sym = rawSymbol.trim().toUpperCase();
+  if (!/^[A-Z0-9.\-]{1,15}$/.test(sym)) return { error: `Geçersiz sembol: ${rawSymbol}` };
+  if (market === "crypto") return cryptoPrice(sym.replace(/-?USDT?$/, ""));
+  if (market === "bist") return yahooPrice(`${sym}.IS`, "bist");
+  if (market === "us") return yahooPrice(sym, "us");
+  return { error: `Bilinmeyen piyasa: ${market}` };
 }
 
 export async function POST(req: Request) {
@@ -94,9 +174,13 @@ export async function POST(req: Request) {
           let result: unknown;
           try {
             const args = JSON.parse(call.function.arguments || "{}");
-            result = call.function.name === "get_weather"
-              ? await getWeather(String(args.city ?? ""))
-              : { error: "Bilinmeyen araç." };
+            if (call.function.name === "get_weather") {
+              result = await getWeather(String(args.city ?? ""));
+            } else if (call.function.name === "get_market_price") {
+              result = await getPrice(String(args.symbol ?? ""), String(args.market ?? ""));
+            } else {
+              result = { error: "Bilinmeyen araç." };
+            }
           } catch {
             result = { error: "Araç çalıştırılamadı." };
           }

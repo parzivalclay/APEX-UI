@@ -37,7 +37,7 @@ export default function OrbStatusBar({ state = 'idle' }) {
   const W = 420, H = 130
   const cx = W / 2, cy = 48
   const isActive = state !== 'idle'
-  const label = state === 'listening' ? 'LISTENING' : state === 'speaking' ? 'SPEAKING' : state === 'thinking' ? 'PROCESSING' : 'STANDBY'
+  const label = state === 'listening' ? 'DİNLİYOR' : state === 'speaking' ? 'KONUŞUYOR' : state === 'thinking' ? 'İŞLENİYOR' : 'BEKLEME'
 
   return (
     <div style={{
@@ -76,7 +76,7 @@ export default function OrbStatusBar({ state = 'idle' }) {
             standby teaches the commands. Hidden the moment Apex is active. */}
         {!isActive && (
           <text className="sb-hint" x={cx} y={cy + 80} textAnchor="middle" fill={GOLD} fontSize="9" fontFamily="'Share Tech Mono', monospace"
-            letterSpacing="0.14em" opacity="0.32">TAP THE CORE · CLICK AN AGENT · SCROLL FOR THE STORY</text>
+            letterSpacing="0.14em" opacity="0.32">ÇEKİRDEĞE DOKUN · BİR AJANA TIKLA · HİKÂYE İÇİN KAYDIR</text>
         )}
       </svg>
     </div>

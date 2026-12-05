@@ -2,8 +2,8 @@
 
 /**
  * OVERVIEW lamp panel - same design as the Apex app's top-left HUD
- * (OverviewMode.jsx): glowing filament line + sliding node + "OVERVIEW"
- * label, live clock/date and Tel-Aviv weather (open-meteo, same endpoint
+ * (OverviewMode.jsx): glowing filament line + sliding node + "GENEL BAKIŞ"
+ * label, live clock/date and weather (open-meteo, same endpoint
  * as the app).
  *
  * Clicking the lamp opens the tiles. They are deliberately three different
@@ -15,17 +15,18 @@
 
 import { useEffect, useState } from "react";
 import { Sparkles, Instagram, Facebook, Linkedin, ArrowUpRight } from "lucide-react";
+import { tr } from "@/lib/i18n";
 
 const ACCENT = "#00e5ff";
-const WCODE: Record<number, string> = { 0: "Clear", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast", 45: "Fog", 48: "Fog", 51: "Drizzle", 53: "Drizzle", 55: "Drizzle", 61: "Rain", 63: "Rain", 65: "Heavy rain", 71: "Snow", 73: "Snow", 75: "Snow", 80: "Showers", 81: "Showers", 82: "Showers", 95: "Storm", 96: "Storm", 99: "Storm" };
+const WCODE: Record<number, string> = { 0: "Açık", 1: "Çoğunlukla açık", 2: "Parçalı bulutlu", 3: "Kapalı", 45: "Sisli", 48: "Sisli", 51: "Çiseleme", 53: "Çiseleme", 55: "Çiseleme", 61: "Yağmur", 63: "Yağmur", 65: "Şiddetli yağmur", 71: "Kar", 73: "Kar", 75: "Kar", 80: "Sağanak", 81: "Sağanak", 82: "Sağanak", 95: "Fırtına", 96: "Fırtına", 99: "Fırtına" };
 
 type Tile = { key: string; icon: typeof Sparkles; label: string; href: string };
 
 // Social links stay live — they point to public profiles. Swap them for your own.
 const TILES: Tile[] = [
-  { key: "instagram", icon: Instagram, label: "Follow us on Instagram", href: "https://www.instagram.com/reznikov_engineering/" },
-  { key: "facebook",  icon: Facebook,  label: "Follow us on Facebook",  href: "https://www.facebook.com/profile.php?id=61590746065386" },
-  { key: "linkedin",  icon: Linkedin,  label: "Follow us on LinkedIn",  href: "https://www.linkedin.com/in/ruben-mouradian-150698173" },
+  { key: "instagram", icon: Instagram, label: "Instagram'da bizi takip edin", href: "https://www.instagram.com/reznikov_engineering/" },
+  { key: "facebook",  icon: Facebook,  label: "Facebook'ta bizi takip edin",  href: "https://www.facebook.com/profile.php?id=61590746065386" },
+  { key: "linkedin",  icon: Linkedin,  label: "LinkedIn'de bizi takip edin",  href: "https://www.linkedin.com/in/ruben-mouradian-150698173" },
 ];
 
 function Clock() {
@@ -45,7 +46,7 @@ function Clock() {
     const load = () =>
       fetch("/api/weather")
         .then((r) => r.json())
-        .then((d) => { if (ok) setWx({ temp: d.current?.temperature_2m ?? null, code: d.current?.weather_code ?? null, city: d.city || "your town" }); })
+        .then((d) => { if (ok) setWx({ temp: d.current?.temperature_2m ?? null, code: d.current?.weather_code ?? null, city: d.city || "şehriniz" }); })
         .catch(() => {});
     load();
     const id = setInterval(load, 1200000);
@@ -53,8 +54,8 @@ function Clock() {
   }, []);
 
   if (!now) return <div style={{ height: 48 }} />;
-  const time = now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-  const date = now.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  const time = now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+  const date = now.toLocaleDateString("tr-TR", { weekday: "short", month: "short", day: "numeric" });
 
   return (
     <div style={{ display: "flex", alignItems: "flex-end", gap: 26, flexWrap: "wrap" }}>
@@ -66,7 +67,7 @@ function Clock() {
         <div>
           <div style={{ fontSize: 22, fontWeight: 300, color: `${ACCENT}e6` }}>{wx.temp != null ? Math.round(wx.temp) + "°C" : "-"}</div>
           <div style={{ fontSize: 9.5, letterSpacing: "0.12em", color: "rgba(240,237,232,0.5)", marginTop: 2, textTransform: "uppercase" }}>
-            {(wx.city || "").toUpperCase()}{wx.city && wx.code != null ? " · " : ""}{wx.code != null ? (WCODE[wx.code] || "").toUpperCase() : ""}
+            {(wx.city || "").toLocaleUpperCase("tr-TR")}{wx.city && wx.code != null ? " · " : ""}{wx.code != null ? (WCODE[wx.code] || "").toLocaleUpperCase("tr-TR") : ""}
           </div>
         </div>
       )}
@@ -81,12 +82,12 @@ export default function ApexOverviewPanel() {
   /**
    * How long the filament may actually get.
    *
-   * The "Site home" pill sits at the top right of /apex, on the same line as
-   * this lamp, and the filament used to run straight under it - and the node
-   * that slides to the far end when the lamp opens parked underneath it. The
-   * 184px is that pill's real estate: 8px lamp inset + up to 40px page inset +
-   * ~124px of pill + a gap. On anything wider than a phone FIL wins and this
-   * never applies; it only bites where the two would actually meet.
+   * The top-right repo button sits on the same line as this lamp, and the
+   * filament used to run straight under it - and the node that slides to the
+   * far end when the lamp opens parked underneath it. The 184px is that
+   * button's real estate: 8px lamp inset + up to 40px page inset + ~124px of
+   * button + a gap. On anything wider than a phone FIL wins and this never
+   * applies; it only bites where the two would actually meet.
    */
   const FIL_CAP = "calc(100vw - 184px)";
 
@@ -121,7 +122,7 @@ export default function ApexOverviewPanel() {
       <div
         onClick={() => setOpen((o) => !o)}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen((o) => !o); } }}
-        role="button" tabIndex={0} aria-label="Toggle overview panel" aria-expanded={open}
+        role="button" tabIndex={0} aria-label="Genel bakış panelini aç veya kapat" aria-expanded={open}
         style={{ position: "relative", height: 40, cursor: "pointer", pointerEvents: "auto", userSelect: "none" }}
       >
         <div style={{
@@ -133,7 +134,7 @@ export default function ApexOverviewPanel() {
         {/* the node that slides to the right end when the panel opens */}
         <div style={{
           // Rides the end of the filament, so it has to obey the same cap or it
-          // parks itself on top of the Site home button.
+          // parks itself on top of the repo button.
           position: "absolute", top: 11, left: open ? `min(${FIL}px, ${FIL_CAP})` : 6, width: 8, height: 8, borderRadius: "50%",
           background: "#e0fbff", boxShadow: `0 0 10px ${ACCENT}, 0 0 18px ${ACCENT}`,
           transition: "left .5s ease", pointerEvents: "none",
@@ -141,7 +142,7 @@ export default function ApexOverviewPanel() {
         <span style={{
           position: "absolute", top: 20, left: 10, fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.34em",
           color: `rgba(165,243,252,${open ? 0.9 : 0.55})`, transition: "color .4s",
-        }}>OVERVIEW</span>
+        }}>GENEL BAKIŞ</span>
       </div>
 
       {/* clock + weather inside the lit cone */}

@@ -36,92 +36,92 @@ type AgentInfo = {
 /* Mirrors the ROSTER in ReasoningWeb.jsx (a verbatim copy from the Apex app, so
    it is not edited here). Backs the visually-hidden agent list that gives the
    decorative SVG graph a keyboard and screen-reader equivalent - keep in sync if
-   the copy's roster changes. */
+   the copy's roster changes. Names are Turkish for the visible/accessible labels. */
 export const ROSTER: { key: string; name: string; color: string }[] = [
-  { key: "chief_of_staff", name: "Chief of staff", color: "#00e5ff" },
-  { key: "memory",         name: "Memory",         color: "#00e5ff" },
-  { key: "strategist",     name: "Strategist",     color: "#00e5ff" },
-  { key: "researcher",     name: "Researcher",     color: "#00e5ff" },
-  { key: "finance",        name: "Finance",        color: "#00e5ff" },
-  { key: "editor",         name: "Editor",         color: "#00e5ff" },
-  { key: "sales",          name: "Sales",          color: "#f5a623" },
-  { key: "marketing",      name: "Marketing",      color: "#f5a623" },
-  { key: "ops",            name: "Ops",            color: "#f5a623" },
-  { key: "social_media",   name: "Social",         color: "#f5a623" },
-  { key: "engineering",    name: "Engineering",    color: "#f5a623" },
-  { key: "design",         name: "Design",         color: "#f5a623" },
-  { key: "developer",      name: "Developer",      color: "#f5a623" },
-  { key: "analytics",      name: "Analytics",      color: "#7f9bb3" },
-  { key: "crm",            name: "CRM",            color: "#7f9bb3" },
-  { key: "calendar",       name: "Calendar",       color: "#7f9bb3" },
-  { key: "email",          name: "Email",          color: "#7f9bb3" },
-  { key: "drive",          name: "Drive",          color: "#7f9bb3" },
+  { key: "chief_of_staff", name: "Baş danışman",   color: "#00e5ff" },
+  { key: "memory",         name: "Hafıza",          color: "#00e5ff" },
+  { key: "strategist",     name: "Stratejist",      color: "#00e5ff" },
+  { key: "researcher",     name: "Araştırmacı",     color: "#00e5ff" },
+  { key: "finance",        name: "Finans",          color: "#00e5ff" },
+  { key: "editor",         name: "Editör",          color: "#00e5ff" },
+  { key: "sales",          name: "Satış",           color: "#f5a623" },
+  { key: "marketing",      name: "Pazarlama",       color: "#f5a623" },
+  { key: "ops",            name: "Operasyon",       color: "#f5a623" },
+  { key: "social_media",   name: "Sosyal medya",    color: "#f5a623" },
+  { key: "engineering",    name: "Mühendislik",     color: "#f5a623" },
+  { key: "design",         name: "Tasarım",         color: "#f5a623" },
+  { key: "developer",      name: "Geliştirici",     color: "#f5a623" },
+  { key: "analytics",      name: "Analitik",        color: "#7f9bb3" },
+  { key: "crm",            name: "CRM",             color: "#7f9bb3" },
+  { key: "calendar",       name: "Takvim",          color: "#7f9bb3" },
+  { key: "email",          name: "E-posta",         color: "#7f9bb3" },
+  { key: "drive",          name: "Drive",           color: "#7f9bb3" },
 ];
 
 /* Overview data per ReasoningWeb roster id - the site's template content */
 export const INFO: Record<string, AgentInfo> = {
-  chief_of_staff: { role: "Right hand - runs the day", status: "online",
-    caps: ["Prioritizes the day and keeps loose ends closed", "Routes every request to the right specialist", "Escalates only what truly needs a human"],
-    asks: ["What needs attention today?", "Chase the open quotes"] },
-  memory: { role: "Long-term memory", status: "online",
-    caps: ["Remembers every client, project and decision", "Feeds context into every task automatically", "Learns preferences over time"],
-    asks: ["What did we decide about X?", "History with this client"] },
-  strategist: { role: "Big-picture thinking", status: "online",
-    caps: ["Weekly strategy reviews", "Goal and milestone tracking", "Spots opportunities and risks early"],
-    asks: ["Where should we double down?"] },
-  researcher: { role: "Deep research", status: "online",
-    caps: ["Market and competitor research", "Technical deep-dives", "Source-checked summaries"],
-    asks: ["Research this market", "Compare these suppliers"] },
-  finance: { role: "Money watch", status: "online",
-    caps: ["Revenue and pipeline tracking", "Pricing sanity checks", "Monthly performance recaps"],
-    asks: ["How was this month?", "Is this quote priced right?"] },
-  editor: { role: "Quality gate", status: "online",
-    caps: ["Rewrites and tightens every draft", "Keeps the brand voice consistent", "Final pass before anything ships"],
-    asks: ["Polish this post", "Tighten this email"] },
-  sales: { role: "Deal closer", status: "online",
-    caps: ["Follow-ups for every lead", "Warm-outreach drafts", "Pipeline nudges so nothing goes cold"],
-    asks: ["Draft a follow-up", "Who went quiet?"] },
-  marketing: { role: "Growth engine", status: "online",
-    caps: ["Campaign generation", "Pricing analysis", "Brand positioning and content calendar"],
-    asks: ["Generate campaign", "Competitor research"] },
-  ops: { role: "Business operator", status: "online",
-    caps: ["Client quotes and proposals", "Project scoping and timelines", "Supplier sourcing"],
-    asks: ["Draft client quote", "Build project scope"] },
-  social_media: { role: "Voice of the brand", status: "online",
-    caps: ["Writes posts and captions", "Creates reel scripts", "Posts to Instagram, LinkedIn and Facebook"],
-    asks: ["Write post caption", "Plan content week"] },
-  engineering: { role: "Engineering brain", status: "online",
-    caps: ["3D-print settings and materials", "Tolerances and fit", "Laser power and speed guidance"],
-    asks: ["Review STL file", "Calculate tolerances"] },
-  design: { role: "Visual workshop", status: "online",
-    caps: ["Background removal and replacement", "Text overlays", "Resize for social media", "Filters and enhancement"],
-    asks: ["Remove background", "Resize for IG"] },
-  developer: { role: "Keeper of the build log", status: "standby",
-    caps: ["Keeps Apex's development log", "Recaps what shipped - day / week / month", "Future: builds Apex itself"],
-    asks: ["Recap last week"] },
-  analytics: { role: "Numbers feed", status: "integration",
-    caps: ["Performance metrics across every channel", "Feeds the weekly reviews"] },
-  crm: { role: "Client memory bank", status: "integration",
-    caps: ["Every lead and client in one pipeline", "Stage tracking from first contact to paid"] },
-  calendar: { role: "Schedule sense", status: "integration",
-    caps: ["Knows the calendar", "Reminders and follow-up timing"] },
-  email: { role: "Inbox hands", status: "integration",
-    caps: ["Inbox triage and reply drafts", "Connected and in use"] },
-  drive: { role: "File access", status: "integration",
-    caps: ["Reads and files documents", "Connected and in use"] },
+  chief_of_staff: { role: "Sağ kol - günü yönetir", status: "online",
+    caps: ["Günü önceliklendirir ve açık işleri kapatır", "Her isteği doğru uzmana yönlendirir", "Yalnızca gerçekten insan gerektiren işleri yükseltir"],
+    asks: ["Bugün neye dikkat etmeliyim?", "Açık teklifleri takip et"] },
+  memory: { role: "Uzun vadeli hafıza", status: "online",
+    caps: ["Her müşteriyi, projeyi ve kararı hatırlar", "Her göreve bağlamı otomatik olarak besler", "Zamanla tercihleri öğrenir"],
+    asks: ["X hakkında ne karar verdik?", "Bu müşteriyle geçmiş"] },
+  strategist: { role: "Büyük resim düşüncesi", status: "online",
+    caps: ["Haftalık strateji değerlendirmeleri", "Hedef ve kilometre taşı takibi", "Fırsat ve riskleri erken fark eder"],
+    asks: ["Nereye daha çok yatırım yapmalıyız?"] },
+  researcher: { role: "Derin araştırma", status: "online",
+    caps: ["Pazar ve rakip araştırması", "Teknik derinlemesine incelemeler", "Kaynakları doğrulanmış özetler"],
+    asks: ["Bu pazarı araştır", "Bu tedarikçileri karşılaştır"] },
+  finance: { role: "Para takibi", status: "online",
+    caps: ["Gelir ve satış hattı takibi", "Fiyatlandırma doğrulamaları", "Aylık performans özetleri"],
+    asks: ["Bu ay nasıl geçti?", "Bu teklifin fiyatı doğru mu?"] },
+  editor: { role: "Kalite kapısı", status: "online",
+    caps: ["Her taslağı yeniden yazar ve sadeleştirir", "Marka sesini tutarlı tutar", "Yayına çıkmadan son kontrol"],
+    asks: ["Bu gönderiyi cilala", "Bu e-postayı kısalt"] },
+  sales: { role: "Anlaşma kapatıcı", status: "online",
+    caps: ["Her potansiyel müşteri için takip mesajları", "Sıcak ulaşım taslakları", "Satış hattı hatırlatmaları, hiçbir şey soğumasın"],
+    asks: ["Bir takip mesajı taslağı hazırla", "Kim sessizleşti?"] },
+  marketing: { role: "Büyüme motoru", status: "online",
+    caps: ["Kampanya üretimi", "Fiyat analizi", "Marka konumlandırma ve içerik takvimi"],
+    asks: ["Kampanya oluştur", "Rakip araştırması"] },
+  ops: { role: "İş operatörü", status: "online",
+    caps: ["Müşteri teklifleri ve öneriler", "Proje kapsamı ve zaman çizelgeleri", "Tedarikçi bulma"],
+    asks: ["Müşteri teklifi taslağı hazırla", "Proje kapsamını oluştur"] },
+  social_media: { role: "Markanın sesi", status: "online",
+    caps: ["Gönderi ve açıklama yazımı", "Reels senaryoları oluşturma", "Instagram, LinkedIn ve Facebook'a paylaşım"],
+    asks: ["Gönderi açıklaması yaz", "Haftanın içeriğini planla"] },
+  engineering: { role: "Mühendislik beyni", status: "online",
+    caps: ["3D baskı ayarları ve malzemeler", "Toleranslar ve geçme", "Lazer gücü ve hız önerileri"],
+    asks: ["STL dosyasını incele", "Toleransları hesapla"] },
+  design: { role: "Görsel atölye", status: "online",
+    caps: ["Arka plan kaldırma ve değiştirme", "Metin katmanları", "Sosyal medya için yeniden boyutlandırma", "Filtre ve iyileştirme"],
+    asks: ["Arka planı kaldır", "Instagram için boyutlandır"] },
+  developer: { role: "Yapım günlüğünün koruyucusu", status: "standby",
+    caps: ["Apex'in geliştirme günlüğünü tutar", "Gün / hafta / ay bazında neyin yayınlandığını özetler", "Gelecek: Apex'in kendisini inşa eder"],
+    asks: ["Geçen haftayı özetle"] },
+  analytics: { role: "Sayı akışı", status: "integration",
+    caps: ["Her kanalda performans metrikleri", "Haftalık değerlendirmeleri besler"] },
+  crm: { role: "Müşteri hafıza bankası", status: "integration",
+    caps: ["Her potansiyel müşteri ve müşteri tek bir hatta", "İlk temastan ödemeye kadar aşama takibi"] },
+  calendar: { role: "Zaman planlama", status: "integration",
+    caps: ["Takvimi bilir", "Hatırlatmalar ve takip zamanlaması"] },
+  email: { role: "Gelen kutusu eli", status: "integration",
+    caps: ["Gelen kutusu ayıklama ve yanıt taslakları", "Bağlı ve kullanımda"] },
+  drive: { role: "Dosya erişimi", status: "integration",
+    caps: ["Belgeleri okur ve düzenler", "Bağlı ve kullanımda"] },
 };
 
 const STATUS_LINE: Record<AgentInfo["status"], { color: string; text: string }> = {
-  online: { color: "#34d399", text: "Online - Apex routes work to it automatically" },
-  standby: { color: "#c9a84c", text: "Standby - in active development" },
-  integration: { color: "#7f9bb3", text: "Integration - wired into the core" },
+  online: { color: "#34d399", text: "Çevrimiçi - Apex işleri otomatik olarak buna yönlendirir" },
+  standby: { color: "#c9a84c", text: "Beklemede - aktif geliştirme aşamasında" },
+  integration: { color: "#7f9bb3", text: "Entegrasyon - çekirdeğe bağlı" },
 };
 
 /* ── AGENT OVERVIEW window - the site's template (the app opens live cockpits) ── */
 export function AgentOverview({ sel, onClose }: { sel: NodeSel; onClose: () => void }) {
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
   const dragRef = useRef<{ sx: number; sy: number } | null>(null);
-  const info = INFO[sel.key] ?? { role: "Specialist", status: "online" as const, caps: ["Part of the Apex core"] };
+  const info = INFO[sel.key] ?? { role: "Uzman", status: "online" as const, caps: ["Apex çekirdeğinin bir parçası"] };
   const c = sel.color;
   const status = STATUS_LINE[info.status];
 
@@ -159,7 +159,7 @@ export function AgentOverview({ sel, onClose }: { sel: NodeSel; onClose: () => v
 
   if (!pos) return null;
   return (
-    <div ref={panelRef} role="dialog" aria-modal="true" aria-label={`${sel.name} overview`} style={{
+    <div ref={panelRef} role="dialog" aria-modal="true" aria-label={`${sel.name} genel bakış`} style={{
       position: "fixed", left: pos.x, top: pos.y,
       width: "min(340px, 92vw)", zIndex: 60,
       background: "rgba(4,3,12,0.92)",
@@ -182,10 +182,10 @@ export function AgentOverview({ sel, onClose }: { sel: NodeSel; onClose: () => v
           <span style={{ width: 10, height: 10, borderRadius: "50%", background: c, boxShadow: `0 0 10px ${c}` }} />
         </div>
         <div>
-          <div style={{ fontSize: 13, fontWeight: 600, letterSpacing: "0.08em", color: c }}>{sel.name.toUpperCase()}</div>
+          <div style={{ fontSize: 13, fontWeight: 600, letterSpacing: "0.08em", color: c }}>{sel.name.toLocaleUpperCase("tr-TR")}</div>
           <div style={{ fontSize: 10, color: "rgba(255,255,255,0.35)", letterSpacing: "0.06em", textTransform: "uppercase" }}>{info.role}</div>
         </div>
-        <button onClick={onClose} aria-label="Close"
+        <button onClick={onClose} aria-label="Kapat"
           style={{ marginLeft: "auto", background: "none", border: "none", color: "rgba(255,255,255,0.3)", cursor: "pointer", fontSize: 18, lineHeight: 1, padding: "6px 8px", transition: "color 0.2s" }}
           onMouseEnter={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.75)")}
           onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.3)")}
@@ -194,7 +194,7 @@ export function AgentOverview({ sel, onClose }: { sel: NodeSel; onClose: () => v
 
       <div style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: 16 }}>
         <div>
-          <div style={{ fontSize: 9, letterSpacing: "0.14em", color: `${c}99`, marginBottom: 8, fontFamily: "var(--font-mono)" }}>WHAT IT HANDLES</div>
+          <div style={{ fontSize: 9, letterSpacing: "0.14em", color: `${c}99`, marginBottom: 8, fontFamily: "var(--font-mono)" }}>NE YAPAR</div>
           <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
             {info.caps.map((cap) => (
               <div key={cap} style={{ display: "flex", alignItems: "flex-start", gap: 7 }}>
@@ -207,7 +207,7 @@ export function AgentOverview({ sel, onClose }: { sel: NodeSel; onClose: () => v
 
         {info.asks && info.asks.length > 0 && (
           <div>
-            <div style={{ fontSize: 9, letterSpacing: "0.14em", color: `${c}99`, marginBottom: 8, fontFamily: "var(--font-mono)" }}>EXAMPLE REQUESTS</div>
+            <div style={{ fontSize: 9, letterSpacing: "0.14em", color: `${c}99`, marginBottom: 8, fontFamily: "var(--font-mono)" }}>ÖRNEK İSTEKLER</div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
               {info.asks.map((task) => (
                 <span key={task} style={{
@@ -307,12 +307,12 @@ export default function ApexWorld() {
       </div>
 
       {/* Keyboard and screen-reader equivalent of the agent graph. */}
-      <nav className="visually-hidden" aria-label="Apex agents">
+      <nav className="visually-hidden" aria-label="Apex ajanları">
         <ul>
           {ROSTER.map((a) => (
             <li key={a.key}>
               <button type="button" onClick={() => openAgent({ key: a.key, name: a.name, color: a.color })}>
-                {a.name} - {INFO[a.key]?.role ?? "Specialist"}
+                {a.name} - {INFO[a.key]?.role ?? "Uzman"}
               </button>
             </li>
           ))}
@@ -329,7 +329,7 @@ export default function ApexWorld() {
       <div
         role="button"
         tabIndex={0}
-        aria-label="Apex core - tap to energize"
+        aria-label="Apex çekirdeği - enerjilendirmek için dokunun"
         onClick={boost}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); boost(); } }}
         onMouseDown={(e) => e.preventDefault()}

@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "APEX-UI — Autonomous-agent orb interface",
+  title: "APEX-UI — Otonom ajan orb arayüzü",
   description:
-    "An open-source (MIT) animated orb + reasoning-graph UI. Hand-written SVG/CSS, no 3D libraries.",
+    "Açık kaynaklı (MIT) animasyonlu orb ve akıl yürütme grafiği arayüzü. El yapımı SVG/CSS, 3D kütüphane yok.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="tr">
       <body>{children}</body>
     </html>
   );
