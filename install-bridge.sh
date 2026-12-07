@@ -40,8 +40,10 @@ log "Setting up Python virtual environment"
 if [[ ! -x "$BRIDGE_DIR/venv/bin/python" ]]; then
   $SUDO python3 -m venv "$BRIDGE_DIR/venv"
 fi
-$SUDO "$BRIDGE_DIR/venv/bin/pip" install --quiet --upgrade pip
-$SUDO "$BRIDGE_DIR/venv/bin/pip" install --quiet --upgrade mcp uvicorn
+$SUDO "$BRIDGE_DIR/venv/bin/pip" install -q --upgrade pip
+# mcp 2.x renamed FastMCP to MCPServer; server.py uses the 1.x API, so pin mcp<2.
+# Re-running this installer also downgrades an existing mcp 2.x install in the venv.
+$SUDO "$BRIDGE_DIR/venv/bin/pip" install -q --upgrade 'mcp<2' uvicorn
 
 log "Writing $BRIDGE_DIR/server.py"
 $SUDO tee "$BRIDGE_DIR/server.py" >/dev/null <<'PYEOF'
